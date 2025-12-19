@@ -1,0 +1,19 @@
+# Input clocks
+set_io  ref_clk 20
+
+# PS/2 Keyboard inputs
+set_io ps2_clk 12
+set_io ps2_data 21
+set_io press 13
+
+# VGA outputs
+set_io hsync 25
+set_io vsync 23
+
+set_io rgb[5] 37
+set_io rgb[4] 31
+set_io rgb[3] 35
+set_io rgb[2] 32
+set_io rgb[1] 27
+set_io rgb[0] 26
+

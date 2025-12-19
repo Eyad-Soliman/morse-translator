@@ -1,0 +1,29 @@
+module barDIS (
+    // input   logic       press,
+    input   logic       clk,
+    input   logic       valid,
+    input   logic [9:0] across, // 640
+    input   logic [9:0] down, //480
+    output  logic [5:0] rgb
+);
+
+parameter fieldWIDTH = 604;
+parameter fieldHIEGHT = 32;
+
+logic topBAR, bottomBAR, leftBAR, rightBAR, boundsBAR;
+assign topBAR = (down > 64) && (down < 66) && (across > 18) && (across < fieldWIDTH) ? 1'b1 : 1'b0;
+assign bottomBAR = (down > 98) && (down < 100) && (across > 18) && (across < fieldWIDTH) ? 1'b1 : 1'b0;
+assign leftBAR = (across > 18) && (across < 20) && (down > 64) && (down < 100) ? 1'b1 : 1'b0;
+assign rightBAR = (across > 604 - 2) && (across < fieldWIDTH) && (down > 64) && (down < 100) ? 1'b1 : 1'b0;
+
+always_comb begin 
+    if (valid == 1'b0) begin
+        rgb = 6'b000000;
+    end else if (topBAR || bottomBAR || leftBAR || rightBAR) begin
+        rgb = 6'b111111;
+    end else begin 
+        rgb = 6'b000000;
+    end 
+end
+
+endmodule
